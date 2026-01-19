@@ -121,11 +121,11 @@ export default function Page() {
   }, [gameOver, isCpuTurn, board, turn]);
 
   return (
-    <main className="min-h-screen p-6">
-      <div className="mx-auto max-w-3xl space-y-4">
-        <h1 className="text-2xl font-bold">オセロ（MVP）</h1>
+    <main className="min-h-screen p-4 sm:p-6">
+      <div className="mx-auto max-w-4xl space-y-4">
+        <h1 className="text-xl sm:text-2xl font-bold">オセロ（MVP）</h1>
 
-        <div className="flex flex-wrap items-center gap-4 rounded-xl border p-4">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-4 rounded-xl border p-4">
           <div className="space-y-1">
             <div className="font-medium">
               {gameOver ? "ゲーム終了" : `手番: ${label(turn)}`}
@@ -136,7 +136,7 @@ export default function Page() {
             {message && <div className="text-sm text-slate-700">{message}</div>}
           </div>
 
-          <div className="ml-auto flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <label className="text-sm">
               モード:
               <select
@@ -172,7 +172,7 @@ export default function Page() {
         </div>
 
         <OthelloBoard
-          board={board as any}
+          board={board}
           legalMoves={legalMoves}
           onClickCell={onClickCell}
           disabled={gameOver || isCpuTurn}

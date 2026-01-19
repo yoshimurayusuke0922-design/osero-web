@@ -20,7 +20,7 @@ export function OthelloBoard(props: {
   const legalSet = new Set(legalMoves.map((m) => `${m.x},${m.y}`));
 
   return (
-    <div className="inline-block rounded-xl bg-green-700 p-3 shadow">
+    <div className="inline-block rounded-xl bg-green-700 p-2 sm:p-3 shadow">
       <div className="grid grid-cols-8 gap-1">
         {board.map((row, y) =>
           row.map((cell, x) => {
@@ -29,14 +29,14 @@ export function OthelloBoard(props: {
               <button
                 key={`${x}-${y}`}
                 type="button"
-                className="relative h-10 w-10 rounded bg-green-600 hover:bg-green-500 disabled:opacity-70"
+                className="relative h-12 w-12 sm:h-10 sm:w-10 rounded bg-green-600 hover:bg-green-500 disabled:opacity-70"
                 onClick={() => onClickCell(x, y)}
                 disabled={disabled}
                 aria-label={`cell ${x},${y}`}
               >
                 {/* stone */}
                 <div
-                  className={`mx-auto my-auto h-8 w-8 rounded-full border border-black/20 ${stoneClass(
+                  className={`mx-auto my-auto h-10 w-10 sm:h-8 sm:w-8 rounded-full border border-black/20 ${stoneClass(
                     cell as Cell
                   )}`}
                 />
